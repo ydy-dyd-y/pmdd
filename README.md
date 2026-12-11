@@ -20,7 +20,7 @@ eeglab2024.2 (https://sccn.ucsd.edu/eeglab/download.php)
 are not included in this repository but are available upon reasonable request.
 
 
-## 1. Experiment Stage 1: Behavioral and Questionnaire Data Analysis (using /pmdd/step1/ codes)
+## 1. Experiment Stage 1: Behavioral and Questionnaire Data Analysis (using `/pmdd/step1/` codes)
 
 ### 1.1. Questionnaire Data Processing
 
@@ -85,7 +85,7 @@ Run `bart_plot.ipynb` to visualize additional computational modeling and behavio
 
 ## 2. Experiment Step 2: Longitudinal Behavioral and Multimodal Neuroimaging Analysis
 
-### 2.1. Behavioral and Questionnaire Data Analysis (using /pmdd/step2/ codes)
+### 2.1. Behavioral and Questionnaire Data Analysis (using `/pmdd/step2/` codes)
 
 Execute the following scripts and notebooks in the specified order.
 
