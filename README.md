@@ -11,12 +11,16 @@ conda env create -f bandits.yml -n bandits
 
 conda activate bandits
 
-## Following tools must be installed in /step2/tools/ first.
+## Following tools must be installed in /pmdd/step2/tools/ first.
 brainstorm (https://neuroimage.usc.edu/bst/download.php) for source estimation
 eigenmode matlab functions (https://github.com/NSBLab/BrainEigenmodes/tree/main/functions_matlab)
 eeglab2024.2 (https://sccn.ucsd.edu/eeglab/download.php)
 
-## 1. Experiment Stage 1: Behavioral and Questionnaire Data Analysis (using /step1/ codes)
+## The datasets required to run the analyses in Stage 2 (`/pmdd/step2/data`)
+are not included in this repository but are available upon reasonable request.
+
+
+## 1. Experiment Stage 1: Behavioral and Questionnaire Data Analysis (using /pmdd/step1/ codes)
 
 ### 1.1. Questionnaire Data Processing
 
@@ -81,7 +85,7 @@ Run `bart_plot.ipynb` to visualize additional computational modeling and behavio
 
 ## 2. Experiment Step 2: Longitudinal Behavioral and Multimodal Neuroimaging Analysis
 
-### 2.1. Behavioral and Questionnaire Data Analysis (using /step2/ codes)
+### 2.1. Behavioral and Questionnaire Data Analysis (using /pmdd/step2/ codes)
 
 Execute the following scripts and notebooks in the specified order.
 
