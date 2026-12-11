@@ -1,4 +1,4 @@
-# Analysis Workflow and Reproducibility
+# Analysis Workflow 
 
 This repository contains the computational modeling, behavioral analysis, and neuroimaging analysis code used in this study.
 
