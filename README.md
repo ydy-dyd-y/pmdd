@@ -125,17 +125,12 @@ Run `preproc_for_SE.m` to preprocess the EEG recordings for subsequent source lo
 
 **Input directory:**
 
-`data/eeg_trigger_fill/`
+`data/eeg_org/`
 
 **Output directory:**
 
 `data/eeg_cleaned_SE/`
 
-**Note on EEG trigger preprocessing:**
-
-Prior to EEG preprocessing, event triggers in the original EEG recordings were corrected and reconstructed using a dataset-specific script (`trigger_fill.m`).
-
-Because this procedure is highly specific to the original recording configuration and event structure, the trigger-correction script is not included in this repository. Instead, the EEG analysis pipeline starts from the trigger-corrected data stored in `data/eeg_trigger_fill/`.
 
 #### Step 2. EEG Source Localization
 
