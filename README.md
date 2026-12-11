@@ -6,7 +6,17 @@ The analysis pipeline is organized into two main experimental stages. The follow
 
 Scripts and notebooks should be executed in the specified order within each analysis pipeline, as several analyses depend on intermediate outputs generated in preceding steps.
 
-## 1. Experiment Step 1: Behavioral and Questionnaire Data Analysis
+## Create virtual environment for parameter estimation
+conda env create -f bandits.yml -n bandits
+
+conda activate bandits
+
+## Following tools must be installed in /step2/tools/ first.
+brainstorm (https://neuroimage.usc.edu/bst/download.php) for source estimation
+eigenmode matlab functions (https://github.com/NSBLab/BrainEigenmodes/tree/main/functions_matlab)
+eeglab2024.2 (https://sccn.ucsd.edu/eeglab/download.php)
+
+## 1. Experiment Stage 1: Behavioral and Questionnaire Data Analysis (using /step1/ codes)
 
 ### 1.1. Questionnaire Data Processing
 
@@ -71,7 +81,7 @@ Run `bart_plot.ipynb` to visualize additional computational modeling and behavio
 
 ## 2. Experiment Step 2: Longitudinal Behavioral and Multimodal Neuroimaging Analysis
 
-### 2.1. Behavioral and Questionnaire Data Analysis
+### 2.1. Behavioral and Questionnaire Data Analysis (using /step2/ codes)
 
 Execute the following scripts and notebooks in the specified order.
 
