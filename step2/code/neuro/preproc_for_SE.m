@@ -8,7 +8,7 @@ root_path = fileparts(fileparts(pwd));
 addpath(genpath(fullfile(root_path, 'tools', 'eeglab2024.2')));
 eeglab;
 
-data_path = fullfile(root_path, 'data', 'neuro', 'EEG', 'eeg_trigger_fill');
+data_path = fullfile(root_path, 'data', 'neuro', 'EEG', 'eeg_org');
 files_bart = {dir(fullfile(data_path, 'bart', "N*.set")).name};
 eeg_cleaned_path = fullfile(root_path, 'data', 'neuro', 'EEG', 'eeg_cleaned_SE');
 if ~exist(eeg_cleaned_path, 'dir'), mkdir(eeg_cleaned_path); end
