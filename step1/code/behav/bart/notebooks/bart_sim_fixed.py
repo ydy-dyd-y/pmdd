@@ -1,7 +1,5 @@
 import os
 import sys
-import scipy.stats as stats
-# load packages
 import numpy as np
 import pandas as pd
 import time
@@ -19,7 +17,7 @@ T = 50
 '''
 parser = argparse.ArgumentParser(
     description="Calculate Pearson Correlation between original time series and behavioral signal")
-parser.add_argument("-l", "--learning_algo", type=str, nargs=1, help="learning_min_Free", default='learning_min_Free')
+parser.add_argument("-l", "--learning_algo", type=str, nargs=1, help="learning_beta_update0decaysurpreg", default='learning_beta_update0decaysurpreg')
 parser.add_argument("-c", "--choice_algo",  type=str, nargs=1, help="efe_selection_X", default='efe_selection_X')
 parser.add_argument("-t", "--ntrials", type=int, nargs=1, help="ntrials", default=50)
 parser.add_argument("-p", "--nmax_pumps", type=int, nargs=1, help="n_max_pumps", default=25)
@@ -147,7 +145,7 @@ def Sim(params):
     kwargs['prior'] = np.ones((nmax_pumps_emp + 1, 2))
 
     learning = Learning(kwargs)
-    ra = .7
+    ra = 1
     sig = .5
     carry = tuple([params[fi] for fi in field_c])
     if np.isin('beta0', field_c):   

@@ -12,6 +12,8 @@ data_path = fullfile(root_path, 'data', 'neuro', 'EEG', 'eeg_trigger_fill');
 files_bart = {dir(fullfile(data_path, 'bart', "N*.set")).name};
 eeg_cleaned_path = fullfile(root_path, 'data', 'neuro', 'EEG', 'eeg_cleaned_SE');
 if ~exist(eeg_cleaned_path, 'dir'), mkdir(eeg_cleaned_path); end
+if ~exist(fullfile(eeg_cleaned_path, 'nocut'), 'dir'), mkdir(fullfile(eeg_cleaned_path, 'nocut')); end
+
 %%
 for si = 1:numel(files_bart)
     EEG1 = pop_loadset(fullfile(data_path, 'bart', files_bart{si}));
@@ -77,4 +79,18 @@ for si = 1:numel(files_bart)
     EEG.etc.badseg = badSeg;
     pop_saveset(EEG, 'filename', fullfile(eeg_cleaned_path, files_bart{si}));
     
+    % Need for the padded source estimation time series
+    EEG_nocut.icawinv = EEG.icawinv;
+    EEG_nocut.icasphere = EEG.icasphere;
+    EEG_nocut.icaweights = EEG.icaweights;
+    EEG_nocut.icachansind = EEG.icachansind;
+    EEG_nocut.reject = EEG.reject; EEG_nocut.saved = EEG.saved;
+    
+    data_padding = EEG_nocut.data;
+    data_padding(:, ~badSeg) = EEG.data;
+    EEG_nocut.data = data_padding;
+
+    EEG = eeg_checkset(EEG_nocut);
+    EEG.etc.badseg = badSeg;
+    pop_saveset(EEG, 'filename', fullfile(eeg_cleaned_path, 'nocut', files_bart{si}));
 end

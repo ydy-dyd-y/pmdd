@@ -48,8 +48,7 @@ for si = 1:numel(subjects)
     load(fullfile(root_path, 'results', 'neuro', 'fooof', sprintf('%s_fr_%d_%d', subj, freq_range(1), freq_range(2))), ...
         'all_results', 'bap', 'mh', 'Ntime')
     Nregions = numel(all_results{1, 1}.s_data.SPRiNT.channel);
-    EEG_set = pop_loadset(fullfile(eeg_cleaned_path, [subj, '.set']));
-
+   
     total_dur_sec = (Ntime - 1) / fs;
     t_grid = 0:step_sec:total_dur_sec;   % Common time grid covering the entire data duration
     nT = length(t_grid);
@@ -114,6 +113,7 @@ for si = 1:numel(subjects)
     T = readtable(fullfile(root_path, 'data', 'behav', 'bart', 'unprocessed', csv_file_name));
     Ntrial_indi = max(T.trials_thisN) + 1;
 
+    EEG_set = pop_loadset(fullfile(eeg_cleaned_path, 'nocut', [subj, '.set']));
     trigger_type = {EEG_set.event.type};
     trigger_type = str2double(trigger_type);
     trigger_type = trigger_type(~isnan(trigger_type))';  % 2. Filter only non-NaN (numeric) values
